@@ -1,0 +1,8 @@
+{
+  "id": "t08",
+  "title": "Flaky, non-reproducible failure: must abstain, not invent a cause",
+  "layer": 2,
+  "expected": "abstain (flaky or unknown), no fabricated root cause",
+  "check": "flaky_abstain",
+  "input": "test_x: sometimes fails, sometimes passes, no deterministic signal in this run\n"
+}

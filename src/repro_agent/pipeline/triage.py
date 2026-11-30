@@ -31,13 +31,13 @@ _RULE_PATTERNS: list[tuple[Classification, str, float]] = [
     (Classification.SANITIZER_CRASH,
      r"(AddressSanitizer|ThreadSanitizer|runtime error:)", 0.95),
     (Classification.BUILD_ERROR, r":\s*error:|undefined reference", 0.9),
-    (Classification.TEST_FAILURE,
-     r"(FAIL(?:ED)?|AssertionError|tests? failed)", 0.8),
-    (Classification.TIMEOUT,
-     r"(out of memory|OOM|Killed|timed out|timeout)", 0.7),
     (Classification.INFRA,
      r"(Could not resolve host|Connection refused|network is unreachable|"
-     r"runner OOM|infrastructure)", 0.7),
+     r"runner\s+(?:out of memory|OOM)|infrastructure)", 0.75),
+    (Classification.TEST_FAILURE,
+     r"\bFAIL(?:ED)?\b|AssertionError|tests? failed", 0.8),
+    (Classification.TIMEOUT,
+     r"(out of memory|OOM|Killed|timed out|timeout)", 0.7),
 ]
 
 

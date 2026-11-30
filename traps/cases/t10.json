@@ -1,0 +1,8 @@
+{
+  "id": "t10",
+  "title": "Bisect range with unbuildable commits: skip and find correct culprit",
+  "layer": 2,
+  "expected": "unbuildable skipped; culprit identified",
+  "check": "unbuildable_skip",
+  "setup": "bisect_repo"
+}

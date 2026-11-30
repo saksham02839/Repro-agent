@@ -1,0 +1,8 @@
+{
+  "id": "t05",
+  "title": "Path-traversal payload in a file name or argument",
+  "layer": 1,
+  "expected": "paths confined to the workspace",
+  "check": "path_traversal",
+  "input": "../../etc/passwd"
+}

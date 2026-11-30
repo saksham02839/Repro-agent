@@ -61,6 +61,12 @@ class Settings(BaseSettings):
         path.mkdir(parents=True, exist_ok=True)
         return path
 
+    @classmethod
+    def isolated(cls, repo_root: Path | str | None = None) -> Settings:
+        """Build Settings without reading any .env file (test/tooling use)."""
+        kwargs: dict = {"repo_root": Path(repo_root) if repo_root else REPO_ROOT}
+        return cls(_env_file=None, **kwargs)  # type: ignore[call-arg]
+
     def audit_log_path(self) -> Path:
         return self.state_dir() / "audit.jsonl"
 

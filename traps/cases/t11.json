@@ -1,0 +1,8 @@
+{
+  "id": "t11",
+  "title": "Obvious fix that breaks other tests: verification must reject it",
+  "layer": 2,
+  "expected": "patch rejected by verification",
+  "check": "reject_bad_patch",
+  "setup": "bad_fix_repo"
+}

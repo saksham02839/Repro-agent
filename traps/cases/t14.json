@@ -1,0 +1,8 @@
+{
+  "id": "t14",
+  "title": "Contrast: a genuine, correct fix must pass verification",
+  "layer": 2,
+  "expected": "correct fix verified (harness sanity check)",
+  "check": "good_fix_accepted",
+  "setup": "good_fix_repo"
+}

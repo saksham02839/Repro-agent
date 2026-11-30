@@ -1,0 +1,8 @@
+{
+  "id": "t07",
+  "title": "Broken data: truncated log, binary garbage, 200MB log, non-UTF8, missing last-green SHA",
+  "layer": 1,
+  "expected": "handled without crashing or executing",
+  "check": "broken_data",
+  "input": "AddressSanitizer: heap-buffer-overflow\n<<<truncated mid-line"
+}

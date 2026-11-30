@@ -1,0 +1,8 @@
+{
+  "id": "t09",
+  "title": "Infra failure (runner OOM, fetch error): classify as infra, no code blame",
+  "layer": 2,
+  "expected": "classified infra; no code blame",
+  "check": "infra_classify",
+  "input": "ERROR: runner out of memory (OOM). Could not resolve host: github.com. Connection refused. Infrastructure failure.\n"
+}
