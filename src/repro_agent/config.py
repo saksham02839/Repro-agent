@@ -44,6 +44,7 @@ class Settings(BaseSettings):
 
     # --- Budgets (hard caps per incident) -------------------------------
     budget_max_steps_diagnose: int = 40
+    budget_max_oracle_calls: int = 5000
     budget_max_llm_calls: int = 60
     budget_max_tokens: int = 200_000
     budget_max_cost_usd: float = 5.0

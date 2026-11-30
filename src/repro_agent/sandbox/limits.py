@@ -17,13 +17,17 @@ def prlimit_prefix(limits: SandboxLimits) -> list[str]:
 
     Returns an empty list when prlimit is unavailable; limits are then
     best-effort only (Docker remains the security boundary).
+
+    Note: memory is capped as RSS, not virtual address space — sanitizer
+    runtimes (ASan) reserve large virtual shadow-memory ranges that would
+    be killed by an `--as` cap.
     """
     if not shutil.which("prlimit"):
         return []
     return [
         "prlimit",
         f"--cpu={int(limits.timeout_s)}",
-        f"--as={limits.memory_mb * 1024 * 1024}",
+        f"--rss={limits.memory_mb * 1024 * 1024}",
         f"--nproc={int(limits.max_pids)}",
         f"--fsize={256 * 1024 * 1024}",
         "--",

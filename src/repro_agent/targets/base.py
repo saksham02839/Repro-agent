@@ -47,6 +47,10 @@ class TargetAdapter(abc.ABC):
         test path); with repro set it means "does this exact input crash".
         """
 
+    @abc.abstractmethod
+    def run_input(self, ws, input_text: str) -> RunResult:
+        """Run the target against one input (the minimized reproducer)."""
+
     def failing_command(self, ws) -> list[str]:
         """The command that reproduces the original failure (build + test)."""
         return self.build_command(ws) + self.test_command(ws)

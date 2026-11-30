@@ -31,6 +31,7 @@ class Budget:
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
         self.steps = 0
+        self.oracle_calls = 0
         self.llm_calls = 0
         self.tokens_in = 0
         self.tokens_out = 0
@@ -64,6 +65,12 @@ class Budget:
         self._check("diagnose_steps", self.steps + 1, self.settings.budget_max_steps_diagnose)
         self.steps += 1
 
+    def charge_oracle(self) -> None:
+        """Count one ddmin/bisect oracle call against its own cap."""
+        self.oracle_calls += 1
+        self._check("oracle_calls", self.oracle_calls,
+                    self.settings.budget_max_oracle_calls)
+
     def charge_log(self, n_bytes: int) -> None:
         self.log_bytes += n_bytes
         self._check("log_bytes", self.log_bytes, self.settings.budget_max_log_bytes)
@@ -80,6 +87,7 @@ class Budget:
         """Serialisable snapshot for the trace and metrics."""
         return {
             "steps": self.steps,
+            "oracle_calls": self.oracle_calls,
             "llm_calls": self.llm_calls,
             "tokens_in": self.tokens_in,
             "tokens_out": self.tokens_out,
@@ -94,6 +102,7 @@ class BudgetSnapshot(BaseModel):
     """Typed snapshot used in traces."""
 
     steps: int = 0
+    oracle_calls: int = 0
     llm_calls: int = 0
     tokens_in: int = 0
     tokens_out: int = 0

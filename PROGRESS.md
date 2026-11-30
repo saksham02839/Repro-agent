@@ -10,7 +10,7 @@ session is cut, read this, then carry on from "Next action".
 | 0 | Env probe, plan, skeleton, LICENSE, Makefile, CI, PROGRESS, ASSUMPTIONS, ENVIRONMENT | [x] |
 | 1 | Core primitives: config, models, store, audit, redaction, budgets, killswitch, policy | [x] |
 | 2 | Sandbox backends, C adapter, demo-target + history, LocalForge + CI runner | [x] |
-| 3 | Deterministic core: reproduce, signature, mini fuzzer, ddmin, bisect | [ ] |
+| 3 | Deterministic core: reproduce, signature, mini fuzzer, ddmin, bisect | [x] |
 | 4 | LLM layer, quarantine, triage, diagnose loop, fix/verify, report, capsule | [ ] |
 | 5 | Safety: injection scanner, taint, approvals, compromised-model suite | [ ] |
 | 6 | Orchestrator daemon: queue, resume, idempotency, watchdog, health, soak | [ ] |
@@ -34,9 +34,18 @@ session is cut, read this, then carry on from "Next action".
 
 ## Next action
 
-Phase 3: deterministic core — reproduce (N runs, artifact/test-input/fuzz sources),
-signature matching, mini fuzzer, ddmin (with 1-minimality unit tests), bisect with
-unbuildable-skip.
+Phase 4: LLM layer (live/record/replay + cassettes), quarantine, triage, diagnose
+tool-loop, fix/verify, report template, bug capsule.
+
+## Phase 3 gate (passed)
+
+- ddmin unit tests incl. 1-minimality checks and oracle-call caps.
+- bisect unit tests: culprit found, unbuildable skip, adjacent range, not-ancestor.
+- Integration (no LLM): scenario A reproduces deterministically from the CI crash
+  artifact (asan:heap-buffer-overflow, parse_value frame), minimizes, and bisects to
+  the culprit commit with parent-passes verification; scenario D reproduces as a
+  plain test failure and minimizes over the failing test input.
+- 55 tests green; ruff + mypy clean.
 
 ## Phase 2 gate (passed)
 
