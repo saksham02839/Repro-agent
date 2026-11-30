@@ -9,7 +9,7 @@ session is cut, read this, then carry on from "Next action".
 |-------|-------------|--------|
 | 0 | Env probe, plan, skeleton, LICENSE, Makefile, CI, PROGRESS, ASSUMPTIONS, ENVIRONMENT | [x] |
 | 1 | Core primitives: config, models, store, audit, redaction, budgets, killswitch, policy | [x] |
-| 2 | Sandbox backends, C adapter, demo-target + history, LocalForge + CI runner | [ ] |
+| 2 | Sandbox backends, C adapter, demo-target + history, LocalForge + CI runner | [x] |
 | 3 | Deterministic core: reproduce, signature, mini fuzzer, ddmin, bisect | [ ] |
 | 4 | LLM layer, quarantine, triage, diagnose loop, fix/verify, report, capsule | [ ] |
 | 5 | Safety: injection scanner, taint, approvals, compromised-model suite | [ ] |
@@ -34,8 +34,21 @@ session is cut, read this, then carry on from "Next action".
 
 ## Next action
 
-Phase 2: sandbox backends (local + docker with mocked-CLI unit tests), C/C++ adapter,
-demo-target miniparse project + scripts/make_history.sh, LocalForge + local CI runner.
+Phase 3: deterministic core — reproduce (N runs, artifact/test-input/fuzz sources),
+signature matching, mini fuzzer, ddmin (with 1-minimality unit tests), bisect with
+unbuildable-skip.
+
+## Phase 2 gate (passed)
+
+- Local sandbox backend runs for real (timeouts, process-group kill, scrubbed env).
+- Docker backend unit-tested against a mocked docker CLI (hardening flags asserted).
+- CppAdapter signature extraction verified against real ASan/UBSan/TSan output shapes.
+- demo-target miniparse: verified locally — `make test` passes on the safe commits,
+  `make fuzz-smoke` crashes with ASan heap-buffer-overflow on the culprit and saves a
+  crash artifact; unbuildable commits classified correctly; infra/flaky simulations
+  record the right run statuses.
+- make_history.sh: 32 deterministic commits, culprit + 4 scenario refs.
+- 38 tests green; ruff + mypy clean.
 
 ## Phase 1 gate (passed)
 

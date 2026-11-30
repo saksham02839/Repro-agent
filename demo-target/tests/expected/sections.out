@@ -1,0 +1,6 @@
+[database]
+host=db.internal
+name=orders
+[web]
+host=web.internal
+port=443
