@@ -12,12 +12,15 @@ from __future__ import annotations
 import abc
 
 from ..models import CrashSignature, RunResult
+from ..sandbox.limits import SandboxLimits
 
 
 class TargetAdapter(abc.ABC):
     """Interface for building and testing one kind of project."""
 
     name: str = "base"
+    limits: SandboxLimits
+    binary: str = "./target"
 
     @abc.abstractmethod
     def build_command(self, ws) -> list[str]:
