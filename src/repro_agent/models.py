@@ -60,6 +60,20 @@ class IncidentStatus(enum.StrEnum):
     FAILED = "failed"
 
 
+class PipelineState(enum.StrEnum):
+    """The agent state machine's phases (B5.1)."""
+
+    WATCH = "watch"
+    TRIAGE = "triage"
+    REPRODUCE = "reproduce"
+    MINIMIZE = "minimize"
+    BISECT = "bisect"
+    DIAGNOSE = "diagnose"
+    FIX_VERIFY = "fix_verify"
+    REPORT = "report"
+    CLOSE = "close"
+
+
 # Statuses that terminate an incident.
 TERMINAL_STATUSES = {
     IncidentStatus.FIX_VERIFIED,
@@ -154,9 +168,13 @@ class Incident(BaseModel):
     repo: str
     sha: str
     created_at: str = Field(default_factory=utcnow)
+    finished_at: str = ""
+    state: PipelineState = PipelineState.WATCH
     status: IncidentStatus = IncidentStatus.PENDING
     classification: Classification | None = None
     confidence: float = 0.0
+    failure_type: str = ""
+    log_excerpt: str = ""
     last_green_sha: str | None = None
     culprit_sha: str | None = None
     signature: CrashSignature | None = None
