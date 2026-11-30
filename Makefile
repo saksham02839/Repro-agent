@@ -8,7 +8,8 @@ SRC := src/repro_agent
 .DEFAULT_GOAL := help
 
 .PHONY: help setup test lint demo demo-lite traps traps-official eval soak \
-        verify-docker record-cassettes audit-verify kill-test package clean mypy
+        verify-docker record-cassettes audit-verify kill-test package clean mypy \
+        dashboard
 
 help:  ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -55,6 +56,9 @@ audit-verify:  ## Verify the hash chain of the audit logs
 
 kill-test:  ## Measure that the kill switch stops an incident in under 5 seconds
 	$(PYTHON) -m repro_agent.cli kill --self-test
+
+dashboard:  ## Run the live monitoring dashboard (FastAPI + SSE)
+	$(PYTHON) -m repro_agent.cli dashboard --host 0.0.0.0 --port 8000
 
 package:  ## Build repro-agent.zip for submission
 	$(PYTHON) -m repro_agent.cli package

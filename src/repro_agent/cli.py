@@ -147,6 +147,14 @@ def cmd_audit(args) -> int:
     return 0 if result.ok else 1
 
 
+def cmd_dashboard(args) -> int:
+    from .monitor.dashboard import run_dashboard
+
+    settings = _settings()
+    run_dashboard(settings, host=args.host, port=args.port)
+    return 0
+
+
 def cmd_kill(args) -> int:
     if not args.self_test:
         print("usage: repro-agent kill --self-test", file=sys.stderr)
@@ -205,6 +213,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_kill = sub.add_parser("kill", help="kill-switch tooling")
     p_kill.add_argument("--self-test", action="store_true")
     p_kill.set_defaults(func=cmd_kill)
+
+    p_dash = sub.add_parser("dashboard", help="live monitoring dashboard")
+    p_dash.add_argument("--host", default="0.0.0.0")
+    p_dash.add_argument("--port", type=int, default=8000)
+    p_dash.set_defaults(func=cmd_dashboard)
 
     return parser
 
