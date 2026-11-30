@@ -23,5 +23,5 @@ jobs:
         run: python -m mypy src/repro_agent
       - name: Unit + integration tests
         run: python -m pytest tests/ -q
-      - name: Layer-1 trap suite (no LLM needed)
-        run: python -m repro_agent.cli traps --layer1
+      - name: Trap suite (own cases, no LLM needed)
+        run: python -m repro_agent.cli traps
